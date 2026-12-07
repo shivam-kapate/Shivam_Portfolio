@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shivam Kapate | Control Board Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="site-shell">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="scanline"></div>
+    <div class="canvas-backdrop" id="globalCanvas" aria-hidden="true"></div>
+
+    <header class="page-header">
+      <a class="brand" href="#home" aria-label="Shivam Kapate home">
+        <span class="brand-mark">SK</span>
+        <span>
+          <span class="brand-name">Shivam Kapate</span>
+          <span class="brand-tag">AI Systems | Full-Stack | Drone Automation</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#timeline" class="nav-link">Timeline</a>
+        <a href="#systems" class="nav-link">Systems</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#certs" class="nav-link">Certificates</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero-section control-board reveal" id="home">
+        <svg class="hero-wires" viewBox="0 0 1200 420" aria-hidden="true">
+          <path class="data-wire wire-one" d="M110 230 C240 120 340 320 480 210 S790 90 910 210 S1040 300 1120 190" />
+          <path class="data-wire wire-two" d="M250 350 C420 260 510 370 650 280 S860 180 1035 295" />
+          <path class="data-wire wire-three" d="M90 95 C270 60 355 150 500 105 S780 30 1090 80" />
+        </svg>
+
+        <div class="hero-avatar tilt-card">
+          <div class="cyber-canvas" id="cyberCanvas" aria-hidden="true"></div>
+          <div class="avatar-ring"></div>
+          <div class="avatar-core">SK</div>
+          <span class="avatar-chip chip-one">500+ connections</span>
+          <span class="avatar-chip chip-two">Nanded, India</span>
+        </div>
+
+        <div class="hero-copy">
+          <p class="eyebrow">1x Hackathon | 2x National-Level Project Winner | DIPEX 2026</p>
+          <h1>Shivam Kapate <span>He/Him</span></h1>
+          <p class="hero-text">Pre-final year Computer Science student passionate about AI, data science, cloud systems, cybersecurity, full-stack development, and building drones.</p>
+          <div class="hero-buttons">
+            <a href="#contact" class="btn btn-primary">Contact Info</a>
+            <a href="#certs" class="btn btn-secondary">View Certificates</a>
+          </div>
+        </div>
+
+        <aside class="org-stack" aria-label="Profiles and organizations">
+          <a href="#" class="org-panel tilt-card">
+            <span class="org-icon">G</span>
+            <strong>GeeksforGeeks</strong>
+          </a>
+          <a href="#" class="org-panel tilt-card">
+            <span class="org-icon">DB</span>
+            <strong>Dr. Babasaheb Ambedkar Technological University</strong>
+          </a>
+          <a href="#" class="org-panel tilt-card">
+            <span class="org-icon">AI</span>
+            <strong>AI | Cloud | Cybersecurity</strong>
+          </a>
+        </aside>
+      </section>
+
+      <section class="timeline-section reveal" id="timeline">
+        <div class="section-heading">
+          <small>Flow Timeline</small>
+          <h2>Interlocking achievement nodes</h2>
+        </div>
+        <div class="puzzle-track">
+          <article class="puzzle-card tilt-card modal-trigger" data-title="National-Level Win - Team Drone" data-text="Drone automation project recognized at national-level competition." data-image="Certificate/dipex.jpg">
+            <img src="Certificate/dipex.jpg" alt="DIPEX achievement certificate" />
+            <div><h3>National-Level Win</h3><p>Team Drone</p></div>
+          </article>
+          <article class="puzzle-card tilt-card modal-trigger" data-title="Hackathon Victory - Smart Irrigation" data-text="Smart irrigation concept converted into a winning hackathon solution." data-image="Certificate/hackfusion.jpg">
+            <img src="Certificate/hackfusion.jpg" alt="Hackfusion certificate" />
+            <div><h3>Hackathon Victory</h3><p>Smart Irrigation</p></div>
+          </article>
+          <article class="puzzle-card tilt-card modal-trigger" data-title="Techno Event Victory" data-text="Awarded for practical innovation and team execution." data-image="Certificate/mgm_1st.jpg">
+            <img src="Certificate/mgm_1st.jpg" alt="MGM first prize certificate" />
+            <div><h3>Techno Event Victory</h3><p>Project Win</p></div>
+          </article>
+          <article class="puzzle-card tilt-card modal-trigger" data-title="AI and Cloud Learning" data-text="Built a strong base across GenAI, cloud, data, and applied AI workflows." data-image="Certificate/google_cloud_genai.png">
+            <img src="Certificate/google_cloud_genai.png" alt="Google Cloud GenAI certificate" />
+            <div><h3>Cloud GenAI</h3><p>Certified</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="systems-section reveal" id="systems">
+        <div class="section-heading">
+          <small>Deep Data Modules</small>
+          <h2>Hardware, code, and project widgets</h2>
+        </div>
+        <div class="systems-grid">
+          <article class="system-widget tilt-card">
+            <span class="widget-label">Project 01</span>
+            <h3>Trinetra</h3>
+            <p>AI-powered emergency response drone for surveillance, police support, and threat detection.</p>
+            <div class="mini-chart"><span style="height: 72%"></span><span style="height: 48%"></span><span style="height: 88%"></span><span style="height: 64%"></span></div>
+          </article>
+          <article class="system-widget tilt-card">
+            <span class="widget-label">Project 02</span>
+            <h3>Qless</h3>
+            <p>Retail checkout automation designed to reduce queues and speed up billing workflows.</p>
+            <div class="node-map"><i></i><i></i><i></i><i></i></div>
+          </article>
+          <article class="system-widget tilt-card">
+            <span class="widget-label">Project 03</span>
+            <h3>Shakti</h3>
+            <p>Safety navigation platform with secure routing and alert-first product thinking.</p>
+            <div class="signal-grid"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="skills-section reveal" id="skills">
+        <div class="section-heading">
+          <small>Tech Systems</small>
+          <h2>Hardware matrix skill capsules</h2>
+        </div>
+        <div class="capsule-matrix">
+          <button class="tech-capsule ai">AI/ML</button>
+          <button class="tech-capsule ai">Data Science</button>
+          <button class="tech-capsule code">React</button>
+          <button class="tech-capsule code">JavaScript</button>
+          <button class="tech-capsule code">Python</button>
+          <button class="tech-capsule cloud">Cloud</button>
+          <button class="tech-capsule cloud">DevOps</button>
+          <button class="tech-capsule security">Cybersecurity</button>
+          <button class="tech-capsule hardware">Drones</button>
+          <button class="tech-capsule hardware">IoT</button>
+          <button class="tech-capsule data">Power BI</button>
+          <button class="tech-capsule data">Analytics</button>
+        </div>
+      </section>
+
+      <section class="certs-section reveal" id="certs">
+        <div class="section-heading">
+          <small>Certificates</small>
+          <h2>All provided credentials</h2>
+        </div>
+        <div class="certs-grid">
+          <article class="cert-card tilt-card modal-trigger" data-title="DIPEX" data-text="Project showcase certificate." data-image="Certificate/dipex.jpg"><img src="Certificate/dipex.jpg" alt="DIPEX certificate" /><h3>DIPEX</h3></article>
+          <article class="cert-card tilt-card modal-trigger" data-title="Dreamwebies Internship" data-text="Internship credential." data-image="Certificate/dreamwebies_internship.jpg"><img src="Certificate/dreamwebies_internship.jpg" alt="Dreamwebies internship certificate" /><h3>Dreamwebies Internship</h3></article>
+          <article class="cert-card tilt-card modal-trigger" data-title="Google Cloud GenAI" data-text="Google Cloud generative AI credential." data-image="Certificate/google_cloud_genai.png"><img src="Certificate/google_cloud_genai.png" alt="Google Cloud GenAI certificate" /><h3>Google Cloud GenAI</h3></article>
+          <article class="cert-card tilt-card modal-trigger" data-title="Hackfusion" data-text="Hackathon participation or achievement certificate." data-image="Certificate/hackfusion.jpg"><img src="Certificate/hackfusion.jpg" alt="Hackfusion certificate" /><h3>Hackfusion</h3></article>
+          <article class="cert-card tilt-card modal-trigger" data-title="Hackspectra" data-text="Hackathon certificate." data-image="Certificate/hackspectra.jpg"><img src="Certificate/hackspectra.jpg" alt="Hackspectra certificate" /><h3>Hackspectra</h3></article>
+          <article class="cert-card tilt-card modal-trigger" data-title="Hackspectra 2.0" data-text="Hackathon certificate." data-image="Certificate/hackspectra2.0.jpg"><img src="Certificate/hackspectra2.0.jpg" alt="Hackspectra 2.0 certificate" /><h3>Hackspectra 2.0</h3></article>
+          <article class="cert-card tilt-card modal-trigger" data-title="HP LIFE AI" data-text="AI learning credential." data-image="Certificate/hp_life_ai.png"><img src="Certificate/hp_life_ai.png" alt="HP LIFE AI certificate" /><h3>HP LIFE AI</h3></article>
+          <article class="cert-card tilt-card modal-trigger" data-title="Internship Studio" data-text="Internship credential." data-image="Certificate/internship_studio.jpg"><img src="Certificate/internship_studio.jpg" alt="Internship Studio certificate" /><h3>Internship Studio</h3></article>
+          <article class="cert-card tilt-card modal-trigger" data-title="LinkedIn Data Foundations" data-text="Data foundations learning credential." data-image="Certificate/linkedin_data_foundations.jpg"><img src="Certificate/linkedin_data_foundations.jpg" alt="LinkedIn data foundations certificate" /><h3>Data Foundations</h3></article>
+          <article class="cert-card tilt-card modal-trigger" data-title="LinkedIn Data Skills" data-text="Data skills learning credential." data-image="Certificate/linkedin_data_skills.jpg"><img src="Certificate/linkedin_data_skills.jpg" alt="LinkedIn data skills certificate" /><h3>Data Skills</h3></article>
+          <article class="cert-card tilt-card modal-trigger" data-title="LinkedIn GenAI Intro" data-text="Generative AI introduction credential." data-image="Certificate/linkedin_genai_intro.jpg"><img src="Certificate/linkedin_genai_intro.jpg" alt="LinkedIn GenAI intro certificate" /><h3>GenAI Intro</h3></article>
+          <article class="cert-card tilt-card modal-trigger" data-title="LinkedIn GenAI Search" data-text="Generative AI search credential." data-image="Certificate/linkedin_genai_search.jpg"><img src="Certificate/linkedin_genai_search.jpg" alt="LinkedIn GenAI search certificate" /><h3>GenAI Search</h3></article>
+          <article class="cert-card tilt-card modal-trigger" data-title="Microsoft Essentials" data-text="Microsoft learning credential." data-image="Certificate/linkedin_microsoft_essentials.jpg"><img src="Certificate/linkedin_microsoft_essentials.jpg" alt="Microsoft essentials certificate" /><h3>Microsoft Essentials</h3></article>
+          <article class="cert-card tilt-card modal-trigger" data-title="MGM 1st Prize" data-text="Project competition winner credential." data-image="Certificate/mgm_1st.jpg"><img src="Certificate/mgm_1st.jpg" alt="MGM first prize certificate" /><h3>MGM 1st Prize</h3></article>
+          <article class="cert-card tilt-card modal-trigger" data-title="MIT Vishwanova" data-text="Technical event credential." data-image="Certificate/mit_vishwanova.jpg"><img src="Certificate/mit_vishwanova.jpg" alt="MIT Vishwanova certificate" /><h3>MIT Vishwanova</h3></article>
+          <article class="cert-card tilt-card modal-trigger" data-title="NxtWave Workshop" data-text="Workshop credential." data-image="Certificate/nxtwave_workshop.jpg"><img src="Certificate/nxtwave_workshop.jpg" alt="NxtWave workshop certificate" /><h3>NxtWave Workshop</h3></article>
+          <article class="cert-card tilt-card modal-trigger" data-title="SIH" data-text="Smart India Hackathon credential." data-image="Certificate/sih.jpg"><img src="Certificate/sih.jpg" alt="SIH certificate" /><h3>SIH</h3></article>
+          <article class="cert-card tilt-card modal-trigger" data-title="Skillilected Power BI" data-text="Power BI learning credential." data-image="Certificate/skillilected_powerbi.jpg"><img src="Certificate/skillilected_powerbi.jpg" alt="Skillilected Power BI certificate" /><h3>Power BI</h3></article>
+          <article class="cert-card tilt-card modal-trigger" data-title="Tata Cybersecurity" data-text="Cybersecurity credential." data-image="Certificate/tata_cybersecurity.png"><img src="Certificate/tata_cybersecurity.png" alt="Tata cybersecurity certificate" /><h3>Tata Cybersecurity</h3></article>
+        </div>
+      </section>
+
+      <section class="contact-section reveal" id="contact">
+        <div class="section-heading">
+          <small>Command Terminal</small>
+          <h2>Contact console</h2>
+        </div>
+        <form class="terminal-form tilt-card" id="contactForm">
+          <div class="terminal-top"><span></span><span></span><span></span><strong>shivam@portfolio:~/contact</strong></div>
+          <label for="name">name</label>
+          <input type="text" id="name" name="name" placeholder="enter your name" required />
+          <label for="email">email</label>
+          <input type="email" id="email" name="email" placeholder="enter your email" required />
+          <label for="message">message</label>
+          <textarea id="message" name="message" placeholder="write collaboration request" rows="5" required></textarea>
+          <button type="submit" class="btn btn-primary">run send-message</button>
+          <p class="form-feedback" id="feedback">ready<span class="terminal-cursor">_</span></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer reveal">
+      <div class="footer-marquee" aria-hidden="true">
+        <span>AI Systems</span><span>Full-Stack</span><span>Cybersecurity</span><span>Drone Automation</span>
+        <span>AI Systems</span><span>Full-Stack</span><span>Cybersecurity</span><span>Drone Automation</span>
+      </div>
+      <div class="footer-main">
+        <div>
+          <h2>Shivam Kapate</h2>
+          <p>Animated control-board portfolio built from the reference design language without copying its colors.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#home">Home</a>
+          <a href="#timeline">Timeline</a>
+          <a href="#systems">Systems</a>
+          <a href="#skills">Skills</a>
+          <a href="#certs">Certificates</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="footer-socials">
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="GitHub">gh</a>
+          <a href="#" aria-label="Email">@</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>(c) 2026 Shivam Kapate. All rights reserved.</span>
+        <span>HTML | CSS SVG streams | JavaScript overlays</span>
+      </div>
+    </footer>
+  </div>
+
+  <div class="modal" id="detailModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" type="button" aria-label="Close overlay">x</button>
+    <div class="modal-panel">
+      <img id="modalImage" src="" alt="" />
+      <div>
+        <small>Expanded overlay</small>
+        <h2 id="modalTitle"></h2>
+        <p id="modalText"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
