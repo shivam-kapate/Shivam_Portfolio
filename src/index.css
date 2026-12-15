@@ -1910,11 +1910,13 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.75rem;
 }
 
 .terminal-buttons {
   display: flex;
   gap: 0.5rem;
+  flex-shrink: 0;
 }
 
 .terminal-btn {
@@ -1932,6 +1934,9 @@ body {
   font-size: 0.75rem;
   color: var(--text-secondary);
   font-weight: 500;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
 }
 
 .terminal-body {
@@ -1999,6 +2004,60 @@ body {
 .terminal-submit {
   padding: 0.6rem 1.4rem;
   font-size: 0.85rem;
+}
+
+.terminal-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.terminal-honeypot {
+  display: none;
+}
+
+.terminal-feedback-sent {
+  color: var(--accent-emerald);
+}
+
+.terminal-feedback-error {
+  color: #EF4444;
+}
+
+.terminal-status-banner {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.45;
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.55);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.terminal-status-loading {
+  color: var(--accent-cyan);
+  border-color: rgba(6, 182, 212, 0.35);
+}
+
+.terminal-status-validation {
+  color: #B45309;
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.terminal-status-success {
+  color: #047857;
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.terminal-status-error {
+  color: #DC2626;
+  border-color: rgba(239, 68, 68, 0.4);
+  background: rgba(239, 68, 68, 0.08);
 }
 
 .terminal-cursor {
