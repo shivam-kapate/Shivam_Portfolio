@@ -1,34 +1,37 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { 
-  Award, 
-  ChevronLeft, 
-  ChevronRight, 
-  Play, 
-  Pause, 
-  Maximize2, 
-  Layers, 
-  Sparkles,
-  Search,
-  Sliders
+import React, { useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import {
+  ArrowUpRight,
+  Award,
+  Building2,
+  Calendar,
+  Cpu,
+  Maximize2,
+  ShieldCheck,
+  Trophy,
 } from 'lucide-react';
 
-export interface CertificateItem {
+type VaultCategory = 'All' | 'Hackathons & Wins' | 'AI & Cloud' | 'Cybersecurity & Dev';
+
+interface CertificateItem {
   id: string;
   title: string;
   issuer: string;
   image: string;
   category: string;
+  vaultGroup: Exclude<VaultCategory, 'All'>;
   date?: string;
   details: string;
 }
 
-export const certificatesList: CertificateItem[] = [
+const certificatesList: CertificateItem[] = [
   {
     id: 'dipex-2026',
     title: 'DIPEX-2026 State Level Working Model Competition',
     issuer: 'Srijan Trust & MIT Chhatrapati Sambhajinagar',
     image: '/Certificate/dipex.jpg',
     category: 'National / State Win',
+    vaultGroup: 'Hackathons & Wins',
     date: 'March 2026',
     details: 'Participated with Working Model TRINETRA: AI-Powered Intelligent Drone System for Indian Police and Emergency Services under the Mobility theme.'
   },
@@ -38,6 +41,7 @@ export const certificatesList: CertificateItem[] = [
     issuer: "MGM's College of Computer Science & IT, Nanded",
     image: '/Certificate/mgm_1st.jpg',
     category: '1st Prize Winner',
+    vaultGroup: 'Hackathons & Wins',
     date: 'Jan 2026',
     details: 'Awarded 1st Position in Engineering & Techno Category for presenting "Qless: Instant Checkout In Your Pocket".'
   },
@@ -47,6 +51,7 @@ export const certificatesList: CertificateItem[] = [
     issuer: 'Google Cloud & Simplilearn SkillUp',
     image: '/Certificate/google_cloud_genai.png',
     category: 'AI & Cloud',
+    vaultGroup: 'AI & Cloud',
     date: 'July 2025',
     details: 'Completed official online course on Google Cloud Generative AI Studio, foundation models, and prompt orchestration.'
   },
@@ -56,6 +61,7 @@ export const certificatesList: CertificateItem[] = [
     issuer: 'Google Developer Groups (GDG) On Campus & SWAG Dev Club',
     image: '/Certificate/hackfusion.jpg',
     category: 'Hackathon',
+    vaultGroup: 'Hackathons & Wins',
     date: 'March 2026',
     details: 'Awarded for outstanding innovation, technical skills, and teamwork in building the Smart IoT Irrigation Platform.'
   },
@@ -65,6 +71,7 @@ export const certificatesList: CertificateItem[] = [
     issuer: "M.G.M's College of Engineering, Nanded",
     image: '/Certificate/hackspectra.jpg',
     category: 'Hackathon',
+    vaultGroup: 'Hackathons & Wins',
     date: 'April 2025',
     details: 'Completed intensive 24-hour hackathon coding sprint organized by CSE Department and Google Developer Groups.'
   },
@@ -74,6 +81,7 @@ export const certificatesList: CertificateItem[] = [
     issuer: "M.G.M's College of Engineering, Nanded",
     image: '/Certificate/hackspectra2.0.jpg',
     category: 'Hackathon',
+    vaultGroup: 'Hackathons & Wins',
     date: 'April 2026',
     details: 'Active participation in 24-hour hackathon focusing on immersive metaverse, security, and hardware-software architectures.'
   },
@@ -83,6 +91,7 @@ export const certificatesList: CertificateItem[] = [
     issuer: 'Dr. Vishwanath Karad MIT World Peace University, Pune',
     image: '/Certificate/mit_vishwanova.jpg',
     category: 'National Competition',
+    vaultGroup: 'Hackathons & Wins',
     date: '2026',
     details: 'Member of Team Samay presenting innovative engineering solutions at MIT-WPU National Level Model Exhibition.'
   },
@@ -92,6 +101,7 @@ export const certificatesList: CertificateItem[] = [
     issuer: "Ministry of Education's Innovation Cell & AICTE",
     image: '/Certificate/sih.jpg',
     category: 'National Hackathon',
+    vaultGroup: 'Hackathons & Wins',
     date: 'Sept 2025',
     details: 'Certificate of Participation in Smart India Hackathon internal qualification with high jury commendation.'
   },
@@ -101,6 +111,7 @@ export const certificatesList: CertificateItem[] = [
     issuer: 'Tata & Forage',
     image: '/Certificate/tata_cybersecurity.png',
     category: 'Cybersecurity',
+    vaultGroup: 'Cybersecurity & Dev',
     date: 'Jan 2025',
     details: 'Completed practical tasks in Identity and Access Management (IAM) fundamentals, IAM strategy assessment, and custom security integrations.'
   },
@@ -110,6 +121,7 @@ export const certificatesList: CertificateItem[] = [
     issuer: 'Dream Webies Pvt. Ltd',
     image: '/Certificate/dreamwebies_internship.jpg',
     category: 'Internship',
+    vaultGroup: 'Cybersecurity & Dev',
     date: 'July 2023',
     details: 'Completed 45 days professional software development internship with focus on Python backends and full-stack solutions.'
   },
@@ -119,6 +131,7 @@ export const certificatesList: CertificateItem[] = [
     issuer: 'NxtWave',
     image: '/Certificate/nxtwave_workshop.jpg',
     category: 'AI Workshop',
+    vaultGroup: 'AI & Cloud',
     date: 'March 2025',
     details: 'Hands-on training by AI expert Abhinav Devaguptapu on designing, training, and building Generative AI applications.'
   },
@@ -128,6 +141,7 @@ export const certificatesList: CertificateItem[] = [
     issuer: 'HP LIFE | HP Foundation',
     image: '/Certificate/hp_life_ai.png',
     category: 'AI Foundations',
+    vaultGroup: 'AI & Cloud',
     date: 'April 2025',
     details: 'Completed foundational course on Artificial Intelligence concepts, data importance, business use cases, and ethical implications.'
   },
@@ -137,6 +151,7 @@ export const certificatesList: CertificateItem[] = [
     issuer: 'SkillEcted Campus Program',
     image: '/Certificate/skillilected_powerbi.jpg',
     category: 'Analytics',
+    vaultGroup: 'Cybersecurity & Dev',
     date: 'July 2025',
     details: 'Participated in intensive webinar covering data cleaning, modeling, and interactive business intelligence dashboard design.'
   },
@@ -146,6 +161,7 @@ export const certificatesList: CertificateItem[] = [
     issuer: 'Internship Studio',
     image: '/Certificate/internship_studio.jpg',
     category: 'Training & Test',
+    vaultGroup: 'Cybersecurity & Dev',
     date: 'Jan 2025',
     details: 'Recognized for dedication and performance in national Common Internship aptitude and programming assessment.'
   },
@@ -155,6 +171,7 @@ export const certificatesList: CertificateItem[] = [
     issuer: 'Microsoft & LinkedIn Learning',
     image: '/Certificate/linkedin_microsoft_essentials.jpg',
     category: 'Professional Path',
+    vaultGroup: 'Cybersecurity & Dev',
     date: 'April 2025',
     details: 'Completed comprehensive 9-hour learning path covering professional data analysis, visual storytelling, and SQL fundamentals.'
   },
@@ -164,6 +181,7 @@ export const certificatesList: CertificateItem[] = [
     issuer: 'LinkedIn Learning',
     image: '/Certificate/linkedin_data_foundations.jpg',
     category: 'Data Analytics',
+    vaultGroup: 'Cybersecurity & Dev',
     date: 'April 2025',
     details: 'Completed foundational coursework in data analysis lifecycles, statistical evaluation, and exploratory data analysis.'
   },
@@ -173,6 +191,7 @@ export const certificatesList: CertificateItem[] = [
     issuer: 'LinkedIn Learning',
     image: '/Certificate/linkedin_data_skills.jpg',
     category: 'Data Analytics',
+    vaultGroup: 'Cybersecurity & Dev',
     date: 'April 2025',
     details: 'Acquired key professional data workflows, analytical decision making, and tech career competencies.'
   },
@@ -182,6 +201,7 @@ export const certificatesList: CertificateItem[] = [
     issuer: 'LinkedIn Learning',
     image: '/Certificate/linkedin_genai_intro.jpg',
     category: 'Generative AI',
+    vaultGroup: 'AI & Cloud',
     date: 'May 2025',
     details: 'Comprehensive study of Generative AI tools, transformer architectures, and modern business AI integration.'
   },
@@ -191,404 +211,208 @@ export const certificatesList: CertificateItem[] = [
     issuer: 'LinkedIn Learning',
     image: '/Certificate/linkedin_genai_search.jpg',
     category: 'Generative AI',
+    vaultGroup: 'AI & Cloud',
     date: 'May 2025',
     details: 'Explored next-generation neural search engines, retrieval-augmented generation (RAG), and generative query models.'
   }
 ];
 
-const CATEGORIES = ['All', 'National Wins & Hackathons', 'AI & Cloud', 'Data & Analytics', 'Internships & Certs'];
+const FILTER_CATEGORIES: VaultCategory[] = [
+  'All',
+  'Hackathons & Wins',
+  'AI & Cloud',
+  'Cybersecurity & Dev',
+];
+
+function getCategoryIcon(group: Exclude<VaultCategory, 'All'>) {
+  switch (group) {
+    case 'Hackathons & Wins':
+      return <Trophy size={15} />;
+    case 'AI & Cloud':
+      return <Cpu size={15} />;
+    case 'Cybersecurity & Dev':
+      return <ShieldCheck size={15} />;
+  }
+}
 
 interface Props {
   openModal: (title: string, text: string, image: string) => void;
 }
 
 export const Certificates: React.FC<Props> = ({ openModal }) => {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isAutoPlaying, setIsAutoPlaying] = useState(false); // Default to manual control so user can freely scroll
-  const [selectedCategory, setSelectedCategory] = useState('All');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [viewMode, setViewMode] = useState<'3d' | 'grid'>('3d');
-  
-  // Real-time smooth drag gesture handling
-  const [isDragging, setIsDragging] = useState(false);
-  const [dragOffset, setDragOffset] = useState(0);
-  const startX = useRef(0);
-  const wheelAccumulator = useRef(0);
-  const lastWheelTime = useRef(0);
+  const [selectedCategory, setSelectedCategory] = useState<VaultCategory>('All');
+  const [selectedCertId, setSelectedCertId] = useState<string>(certificatesList[0].id);
 
   const filteredCerts = useMemo(() => {
-    return certificatesList.filter((cert) => {
-      const matchesSearch = cert.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                            cert.issuer.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                            cert.category.toLowerCase().includes(searchQuery.toLowerCase());
-      if (!matchesSearch) return false;
+    if (selectedCategory === 'All') return certificatesList;
+    return certificatesList.filter((cert) => cert.vaultGroup === selectedCategory);
+  }, [selectedCategory]);
 
-      if (selectedCategory === 'All') return true;
-      if (selectedCategory === 'National Wins & Hackathons') {
-        return cert.category.includes('Win') || cert.category.includes('Winner') || cert.category.includes('Hackathon') || cert.category.includes('National');
-      }
-      if (selectedCategory === 'AI & Cloud') {
-        return cert.category.includes('AI') || cert.category.includes('Cloud');
-      }
-      if (selectedCategory === 'Data & Analytics') {
-        return cert.category.includes('Data') || cert.category.includes('Analytics');
-      }
-      if (selectedCategory === 'Internships & Certs') {
-        return cert.category.includes('Internship') || cert.category.includes('Training') || cert.category.includes('Security') || cert.category.includes('Professional');
-      }
-      return true;
-    });
-  }, [selectedCategory, searchQuery]);
+  const activeCert = useMemo(() => {
+    return filteredCerts.find((c) => c.id === selectedCertId) ?? filteredCerts[0];
+  }, [filteredCerts, selectedCertId]);
 
-  const total = filteredCerts.length;
+  const activePosition = filteredCerts.findIndex((c) => c.id === activeCert.id) + 1;
 
-  // Keep active index within bounds
-  useEffect(() => {
-    if (activeIndex >= total) {
-      setActiveIndex(0);
-    }
-  }, [total, activeIndex]);
-
-  // Smooth Auto-Play if enabled
-  useEffect(() => {
-    if (!isAutoPlaying || viewMode !== '3d' || total <= 1) return;
-
-    const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % total);
-    }, 4000);
-
-    return () => clearInterval(timer);
-  }, [isAutoPlaying, viewMode, total]);
-
-  const handlePrev = () => {
-    setActiveIndex((prev) => (prev - 1 + total) % total);
-  };
-
-  const handleNext = () => {
-    setActiveIndex((prev) => (prev + 1) % total);
-  };
-
-  // Mouse Wheel / Trackpad Scroll handler (Smooth manual scroll)
-  const handleWheel = (e: React.WheelEvent) => {
-    const now = Date.now();
-    const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-    wheelAccumulator.current += delta;
-
-    if (Math.abs(wheelAccumulator.current) > 35 && now - lastWheelTime.current > 160) {
-      if (wheelAccumulator.current > 0) {
-        handleNext();
-      } else {
-        handlePrev();
-      }
-      wheelAccumulator.current = 0;
-      lastWheelTime.current = now;
+  const handleCategorySelect = (cat: VaultCategory) => {
+    setSelectedCategory(cat);
+    const nextList = cat === 'All'
+      ? certificatesList
+      : certificatesList.filter((cert) => cert.vaultGroup === cat);
+    if (nextList.length > 0) {
+      setSelectedCertId(nextList[0].id);
     }
   };
-
-  // Continuous Pointer Drag Handlers
-  const handlePointerDown = (e: React.PointerEvent) => {
-    setIsDragging(true);
-    startX.current = e.clientX;
-    setDragOffset(0);
-    try {
-      (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-    } catch {
-      // ignore
-    }
-  };
-
-  const handlePointerMove = (e: React.PointerEvent) => {
-    if (!isDragging) return;
-    const diff = e.clientX - startX.current;
-    setDragOffset(diff);
-  };
-
-  const handlePointerUp = (e: React.PointerEvent) => {
-    if (!isDragging) return;
-    setIsDragging(false);
-    const diff = e.clientX - startX.current;
-    setDragOffset(0);
-    try {
-      (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId);
-    } catch {
-      // ignore
-    }
-    if (diff > 45) {
-      handlePrev();
-    } else if (diff < -45) {
-      handleNext();
-    }
-  };
-
-  // Keyboard navigation
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'ArrowLeft') {
-      handlePrev();
-    } else if (e.key === 'ArrowRight') {
-      handleNext();
-    }
-  };
-
-  const currentCert = filteredCerts[activeIndex] || filteredCerts[0];
 
   return (
-    <section className="section-container" id="certs" onKeyDown={handleKeyDown} tabIndex={0}>
-      {/* Header & Controls */}
-      <div className="certs-section-header">
-        <div className="section-header certs-title-block">
-          <div className="certs-tag-badge">
-            <Award size={16} />
-            <span>Verified Credentials</span>
+    <section className="section-container vault-section" id="certs">
+      {/* Header & Category Filter Pills */}
+      <div className="vault-header">
+        <div className="vault-title-group">
+          <div className="vault-badge">
+            <Award size={14} />
+            <span>VERIFIED CREDENTIALS</span>
           </div>
-          <h2>3D Interactive Certificate Deck & Accreditations</h2>
-          <p className="certs-section-desc">
-            Scroll with your mouse wheel, drag horizontally, or use the interactive slider below to browse all 19 verified certificates.
-          </p>
+          <h2 className="vault-heading">Certifications &amp; Accreditations</h2>
         </div>
 
-        {/* Global Toolbar */}
-        <div className="certs-control-bar">
-          <button
-            onClick={() => setIsAutoPlaying((prev) => !prev)}
-            className={`certs-control-btn ${isAutoPlaying ? 'active' : ''}`}
-            title={isAutoPlaying ? 'Pause Auto-Play' : 'Start Auto-Play'}
-          >
-            {isAutoPlaying ? <Pause size={15} /> : <Play size={15} />}
-            <span>{isAutoPlaying ? 'Pause' : 'Auto-Play'}</span>
-          </button>
-
-          <button
-            onClick={() => setViewMode(viewMode === '3d' ? 'grid' : '3d')}
-            className="certs-control-btn"
-          >
-            <Layers size={15} />
-            <span>{viewMode === '3d' ? 'Grid View' : '3D Spatial View'}</span>
-          </button>
-
-          <div className="certs-nav-arrows">
-            <button 
-              onClick={handlePrev} 
-              className="certs-arrow-btn"
-              aria-label="Previous Certificate"
-            >
-              <ChevronLeft size={20} />
-            </button>
-            <button 
-              onClick={handleNext} 
-              className="certs-arrow-btn"
-              aria-label="Next Certificate"
-            >
-              <ChevronRight size={20} />
-            </button>
-          </div>
+        <div className="vault-filter-pills" role="tablist" aria-label="Filter certificates by category">
+          {FILTER_CATEGORIES.map((category) => {
+            const isActive = selectedCategory === category;
+            const label = category === 'All' ? `All (${certificatesList.length})` : category;
+            return (
+              <button
+                key={category}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => handleCategorySelect(category)}
+                className={`vault-filter-pill ${isActive ? 'active' : ''}`}
+              >
+                {label}
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* Filter Tabs & Search */}
-      <div className="certs-filter-row">
-        <div className="certs-filter-tabs">
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => {
-                setSelectedCategory(cat);
-                setActiveIndex(0);
-              }}
-              className={`certs-tab-pill ${selectedCategory === cat ? 'active' : ''}`}
-            >
-              {cat}
-            </button>
-          ))}
+      {/* Split-Screen Interactive Credential Vault (Master-Detail) */}
+      <div className="vault-split-grid">
+        {/* Left Column (45%): Lightweight Text-Only Interactive Index */}
+        <div className="vault-index-column" role="listbox" aria-label="Certificate index">
+          {filteredCerts.map((cert) => {
+            const isSelected = cert.id === activeCert.id;
+            return (
+              <button
+                key={cert.id}
+                type="button"
+                role="option"
+                aria-selected={isSelected}
+                onClick={() => setSelectedCertId(cert.id)}
+                onMouseEnter={() => setSelectedCertId(cert.id)}
+                className={`vault-index-row ${isSelected ? 'is-selected' : ''}`}
+              >
+                <span className="vault-row-indicator" aria-hidden="true" />
+                <span className="vault-row-icon" aria-hidden="true">
+                  {getCategoryIcon(cert.vaultGroup)}
+                </span>
+                <span className="vault-row-content">
+                  <span className="vault-row-title">{cert.title}</span>
+                  <span className="vault-row-meta">
+                    {cert.issuer}
+                    {cert.date ? ` • ${cert.date}` : ''}
+                  </span>
+                </span>
+              </button>
+            );
+          })}
         </div>
 
-        <div className="certs-search-box">
-          <Search size={15} className="certs-search-icon" />
-          <input
-            type="text"
-            placeholder="Search credentials..."
-            value={searchQuery}
-            onChange={(e) => {
-              setSearchQuery(e.target.value);
-              setActiveIndex(0);
-            }}
-            className="certs-search-input"
-          />
-        </div>
-      </div>
+        {/* Right Column (55%): Sticky Single-Image Certificate Preview Stage */}
+        <div className="vault-preview-column">
+          <div className="vault-preview-stage">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeCert.id}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                className="vault-preview-inner"
+              >
+                <div
+                  className="vault-preview-media"
+                  onClick={() =>
+                    openModal(
+                      activeCert.title,
+                      `${activeCert.issuer} — ${activeCert.details}`,
+                      activeCert.image
+                    )
+                  }
+                >
+                  <img
+                    src={activeCert.image}
+                    alt={activeCert.title}
+                    className="vault-preview-img"
+                    loading="eager"
+                  />
+                  <span className="vault-preview-zoom-hint" aria-hidden="true">
+                    <Maximize2 size={16} />
+                    <span>Click to Inspect</span>
+                  </span>
+                </div>
 
-      {viewMode === '3d' ? (
-        /* 3D SPATIAL COVERFLOW STAGE */
-        <div className="cert-3d-stage">
-          {/* Active Detail Spotlight Banner */}
-          {currentCert && (
-            <div className="cert-active-spotlight glass-panel">
-              <div className="cert-spotlight-left">
-                <div className="cert-spotlight-meta-row">
-                  <span className="cert-spotlight-badge">
-                    <Sparkles size={13} />
-                    {currentCert.category}
-                  </span>
-                  <span className="cert-spotlight-counter">
-                    {activeIndex + 1} of {total}
-                  </span>
-                  {currentCert.date && (
-                    <span className="cert-spotlight-date">
-                      {currentCert.date}
+                <div className="vault-preview-footer">
+                  <div className="vault-preview-badges">
+                    <span className="vault-preview-category">
+                      {getCategoryIcon(activeCert.vaultGroup)}
+                      <span>{activeCert.category}</span>
                     </span>
-                  )}
-                </div>
-                <h3 className="cert-spotlight-title">{currentCert.title}</h3>
-                <p className="cert-spotlight-issuer">Issued by: <strong>{currentCert.issuer}</strong></p>
-                <p className="cert-spotlight-desc">{currentCert.details}</p>
-              </div>
-
-              <div className="cert-spotlight-actions">
-                <button
-                  onClick={() => openModal(currentCert.title, `${currentCert.issuer} — ${currentCert.details}`, currentCert.image)}
-                  className="cert-spotlight-expand-btn"
-                >
-                  <Maximize2 size={16} />
-                  <span>Inspect Full Certificate</span>
-                </button>
-              </div>
-            </div>
-          )}
-
-          {/* 3D Spatial Interactive Flow Deck with Wheel & Touch Support */}
-          <div 
-            className="cert-3d-flow-container"
-            onWheel={handleWheel}
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={handlePointerUp}
-            onPointerCancel={handlePointerUp}
-          >
-            <div className="cert-3d-cards-deck">
-              {filteredCerts.map((cert, idx) => {
-                // Calculate relative offset from active card
-                let offset = idx - activeIndex;
-                if (offset > total / 2) offset -= total;
-                if (offset < -total / 2) offset += total;
-
-                const isCenter = offset === 0;
-                const isVisible = Math.abs(offset) <= 3;
-                if (!isVisible) return null;
-
-                // Real-time smooth drag response
-                const dragShift = isDragging ? dragOffset * 0.65 : 0;
-                const translateX = offset * 210 + dragShift;
-                const translateZ = -Math.abs(offset) * 140;
-                const rotateY = offset * -22 + (isDragging ? dragOffset * -0.05 : 0);
-                const scale = isCenter ? 1.05 : Math.max(0.72, 1 - Math.abs(offset) * 0.12);
-                const opacity = isCenter ? 1 : Math.max(0.35, 1 - Math.abs(offset) * 0.28);
-                const zIndex = 20 - Math.abs(offset);
-
-                return (
-                  <div
-                    key={cert.id}
-                    onClick={() => {
-                      if (isCenter) {
-                        openModal(cert.title, `${cert.issuer} — ${cert.details}`, cert.image);
-                      } else {
-                        setActiveIndex(idx);
-                      }
-                    }}
-                    className={`cert-3d-flow-card ${isCenter ? 'is-active' : ''} ${isDragging ? 'is-dragging' : ''}`}
-                    style={{
-                      transform: `translateX(${translateX}px) translateZ(${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`,
-                      opacity,
-                      zIndex
-                    }}
-                  >
-                    <div className="cert-card-media">
-                      <img 
-                        src={cert.image} 
-                        alt={cert.title} 
-                        className="cert-card-img"
-                        loading={Math.abs(offset) <= 1 ? 'eager' : 'lazy'}
-                        draggable={false}
-                      />
-                      <div className="cert-card-hover-lens">
-                        <Maximize2 size={24} />
-                        <span>{isCenter ? 'Click to Enlarge' : 'Bring to Front'}</span>
-                      </div>
-                    </div>
-
-                    <div className="cert-card-footer">
-                      <span className="cert-tag-pill">{cert.category}</span>
-                      <h4 className="cert-card-title">{cert.title}</h4>
-                      <p className="cert-card-issuer">{cert.issuer}</p>
-                    </div>
+                    <span className="vault-preview-counter">
+                      {String(activePosition).padStart(2, '0')} / {String(filteredCerts.length).padStart(2, '0')}
+                    </span>
                   </div>
-                );
-              })}
-            </div>
 
-            {/* Glowing Floor Reflection */}
-            <div className="cert-floor-glow" />
-          </div>
+                  <h3 className="vault-preview-title">{activeCert.title}</h3>
 
-          {/* Interactive Manual Scrubber Bar & Quick Dots */}
-          <div className="cert-interactive-manual-bar glass-panel">
-            <div className="cert-scrubber-row">
-              <span className="cert-scrubber-hint">
-                <Sliders size={14} />
-                <span>Manual Scrub:</span>
-              </span>
-              <span className="cert-scrubber-label">1</span>
-              <input 
-                type="range" 
-                min={0} 
-                max={Math.max(0, total - 1)} 
-                value={activeIndex} 
-                onChange={(e) => setActiveIndex(Number(e.target.value))}
-                className="cert-scrubber-slider"
-                aria-label="Certificate Scrubber"
-              />
-              <span className="cert-scrubber-label">{total}</span>
-            </div>
+                  <div className="vault-preview-meta">
+                    <span className="vault-meta-chip">
+                      <Building2 size={13} />
+                      <span>{activeCert.issuer}</span>
+                    </span>
+                    {activeCert.date && (
+                      <span className="vault-meta-chip vault-meta-date">
+                        <Calendar size={13} />
+                        <span>{activeCert.date}</span>
+                      </span>
+                    )}
+                  </div>
 
-            {/* Thumbnail Dot Strip */}
-            <div className="cert-thumbnail-strip">
-              {filteredCerts.map((cert, idx) => (
-                <button
-                  key={cert.id}
-                  onClick={() => setActiveIndex(idx)}
-                  className={`cert-thumb-dot ${activeIndex === idx ? 'active' : ''}`}
-                  title={cert.title}
-                >
-                  <span className="cert-thumb-dot-inner" />
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      ) : (
-        /* EXPANSIVE HIGH-DENSITY GRID VIEW */
-        <div className="certs-grid-view">
-          {filteredCerts.map((cert) => (
-            <article
-              key={cert.id}
-              className="glass-panel cert-grid-card"
-              onClick={() => openModal(cert.title, `${cert.issuer} — ${cert.details}`, cert.image)}
-            >
-              <div className="cert-grid-img-wrap">
-                <img src={cert.image} alt={cert.title} loading="lazy" />
-                <div className="cert-grid-overlay">
-                  <Maximize2 size={18} />
-                  <span>Inspect</span>
+                  <p className="vault-preview-desc">{activeCert.details}</p>
+
+                  <div className="vault-preview-actions">
+                    <button
+                      type="button"
+                      className="vault-expand-btn"
+                      onClick={() =>
+                        openModal(
+                          activeCert.title,
+                          `${activeCert.issuer} — ${activeCert.details}`,
+                          activeCert.image
+                        )
+                      }
+                    >
+                      <Maximize2 size={14} />
+                      <span>Expand Fullscreen</span>
+                      <ArrowUpRight size={15} />
+                    </button>
+                  </div>
                 </div>
-              </div>
-              <div className="cert-grid-body">
-                <span className="cert-tag-pill">{cert.category}</span>
-                <h3>{cert.title}</h3>
-                <p className="cert-grid-issuer">Issued by: <strong>{cert.issuer}</strong></p>
-                <p className="cert-grid-desc">{cert.details}</p>
-              </div>
-            </article>
-          ))}
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
-      )}
+      </div>
     </section>
   );
 };

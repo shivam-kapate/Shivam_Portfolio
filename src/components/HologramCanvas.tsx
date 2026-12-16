@@ -127,7 +127,11 @@ void main() {
 }
 `;
 
-const HologramSphere: React.FC = () => {
+interface HologramProps {
+  theme: 'light' | 'dark';
+}
+
+const HologramSphere: React.FC<HologramProps> = ({ theme }) => {
   const shaderRef = useRef<THREE.ShaderMaterial>(null);
   const groupRef = useRef<THREE.Group>(null);
 
@@ -137,6 +141,17 @@ const HologramSphere: React.FC = () => {
     uColorCyan: { value: new THREE.Color('#06B6D4') }, // Electric Cyan
     uColorIndigo: { value: new THREE.Color('#6366F1') } // Digital Indigo
   }), []);
+
+  useEffect(() => {
+    if (!shaderRef.current) return;
+    if (theme === 'dark') {
+      shaderRef.current.uniforms.uColorCyan.value.set('#22D3EE');
+      shaderRef.current.uniforms.uColorIndigo.value.set('#10B981');
+    } else {
+      shaderRef.current.uniforms.uColorCyan.value.set('#06B6D4');
+      shaderRef.current.uniforms.uColorIndigo.value.set('#6366F1');
+    }
+  }, [theme]);
 
   const targetMouse = useRef({ x: 0, y: 0 });
   const currentMouse = useRef({ x: 0, y: 0 });
@@ -191,22 +206,22 @@ const HologramSphere: React.FC = () => {
       <mesh>
         <icosahedronGeometry args={[1.8, 2]} />
         <meshBasicMaterial
-          color="#6366F1"
+          color={theme === 'dark' ? '#10B981' : '#6366F1'}
           wireframe={true}
           transparent={true}
-          opacity={0.07}
+          opacity={theme === 'dark' ? 0.13 : 0.07}
         />
       </mesh>
     </group>
   );
 };
 
-export const HologramCanvas: React.FC = () => {
+export const HologramCanvas: React.FC<{ theme?: 'light' | 'dark' }> = ({ theme = 'light' }) => {
   return (
     <div className="hologram-canvas-wrapper">
       <Canvas camera={{ position: [0, 0, 5.2], fov: 45 }} dpr={[1, 2]}>
         <ambientLight intensity={0.5} />
-        <HologramSphere />
+        <HologramSphere theme={theme} />
       </Canvas>
     </div>
   );

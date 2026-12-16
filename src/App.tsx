@@ -1,19 +1,41 @@
 import { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Mail, ArrowRight, Eye } from 'lucide-react';
+import { ArrowRight, Eye } from 'lucide-react';
 import { DynamicGlassIsland } from './components/DynamicGlassIsland';
 import { HologramCanvas } from './components/HologramCanvas';
 import { SectionWrapper } from './components/SectionWrapper';
 import { LinkedInFeed } from './components/LinkedInFeed';
-import { Systems, Skills } from './components/HardwareWidgets';
+import { Systems } from './components/HardwareWidgets';
 import { Certificates } from './components/Certificates';
 import { TerminalConsole } from './components/TerminalConsole';
+import { Footer } from './components/Footer';
 
-const SECTION_IDS = ['home', 'timeline', 'systems', 'skills', 'certs', 'contact'];
+const SECTION_IDS = ['home', 'timeline', 'systems', 'certs', 'contact'];
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('home');
   const [modalContent, setModalContent] = useState<{ title: string; text: string; image: string } | null>(null);
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    try {
+      const saved = window.localStorage.getItem('portfolio-theme');
+      return saved === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      window.localStorage.setItem('portfolio-theme', theme);
+    } catch {
+      // ignore storage errors
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
 
   useEffect(() => {
     const hash = window.location.hash.replace('#', '');
@@ -67,9 +89,15 @@ export default function App() {
   };
 
   return (
-    <div className="site-container">
-      {/* 1. Dynamic Glass Island Navigation Bar */}
-      <DynamicGlassIsland activeSection={activeSection} setActiveSection={setActiveSection} />
+    <>
+      <div className="site-container">
+        {/* 1. Dynamic Glass Island Navigation Bar */}
+      <DynamicGlassIsland
+        activeSection={activeSection}
+        setActiveSection={setActiveSection}
+        theme={theme}
+        toggleTheme={toggleTheme}
+      />
 
       {/* 2. Main Dashboard Content (Layout Morph System) */}
       <main className="page-sections">
@@ -77,7 +105,7 @@ export default function App() {
           <div className="hero-grid">
             {/* Left Side: 3D Hologram Sphere Canvas & Info Badges */}
             <div className="hologram-container">
-              <HologramCanvas />
+              <HologramCanvas theme={theme} />
               <div className="profile-photo-ring">
                 <img
                   src="/image.png"
@@ -150,10 +178,6 @@ export default function App() {
           <Systems />
         </SectionWrapper>
 
-        <SectionWrapper id="skills" key="skills">
-          <Skills />
-        </SectionWrapper>
-
         <SectionWrapper id="certs" key="certs">
           <Certificates openModal={openModal} />
         </SectionWrapper>
@@ -162,67 +186,10 @@ export default function App() {
           <TerminalConsole />
         </SectionWrapper>
       </main>
+    </div>
 
-      {/* 3. Site Footer & Infinite Marquee */}
-      <footer className="site-footer">
-        <div className="footer-curve" aria-hidden="true">
-          <svg viewBox="0 0 1200 72" preserveAspectRatio="none" role="presentation">
-            <path className="footer-curve-line footer-curve-line-cyan" d="M0 54 C170 54, 280 8, 600 36" />
-            <path className="footer-curve-line footer-curve-line-indigo" d="M600 36 C850 62, 1010 18, 1200 18" />
-          </svg>
-        </div>
-        <div className="footer-surface">
-          <div className="footer-marquee" aria-hidden="true">
-            <div className="footer-marquee-inner">
-              <span>Python &amp; FastAPI</span>
-              <span>AI &amp; OpenCV Vision</span>
-              <span>Autonomous Drone Systems</span>
-              <span>Flutter Mobile Apps</span>
-              <span>Python &amp; FastAPI</span>
-              <span>AI &amp; OpenCV Vision</span>
-              <span>Autonomous Drone Systems</span>
-              <span>Flutter Mobile Apps</span>
-            </div>
-          </div>
-
-          <div className="footer-main">
-            <div>
-              <h3>Shivam Kapate</h3>
-              <p>
-                Python Developer &amp; AI/ML Engineer building production FastAPI microservices, real-time OpenCV drone systems, and cross-platform Flutter apps.
-              </p>
-            </div>
-            <div className="footer-links">
-              <a href="#home" onClick={(e) => { e.preventDefault(); goToSection('home'); }}>Home</a>
-              <a href="#timeline" onClick={(e) => { e.preventDefault(); goToSection('timeline'); }}>LinkedIn</a>
-              <a href="#systems" onClick={(e) => { e.preventDefault(); goToSection('systems'); }}>Systems</a>
-              <a href="#skills" onClick={(e) => { e.preventDefault(); goToSection('skills'); }}>Skills</a>
-            </div>
-            <div className="footer-socials">
-              <a href="https://in.linkedin.com/in/shivam-kapate-275784291" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="LinkedIn">
-                <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="18" width="18" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                  <rect x="2" y="9" width="4" height="12"></rect>
-                  <circle cx="4" cy="4" r="2"></circle>
-                </svg>
-              </a>
-              <a href="https://github.com/shivam-kapate" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="GitHub">
-                <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="18" width="18" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                </svg>
-              </a>
-              <a href="mailto:shivamkapate0@gmail.com" className="social-link" aria-label="Email">
-                <Mail size={18} />
-              </a>
-            </div>
-          </div>
-
-          <div className="footer-bottom">
-            <span>&copy; {new Date().getFullYear()} Shivam Kapate. All rights reserved.</span>
-            <span>Core: React-TS | Hardware Graphics: R3F &amp; GLSL Shaders</span>
-          </div>
-        </div>
-      </footer>
+      {/* 3. Dark Interactive Footer */}
+      <Footer goToSection={goToSection} />
 
       {/* 4. Glassmorphic Modal overlay details */}
       <AnimatePresence>
@@ -257,6 +224,6 @@ export default function App() {
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </>
   );
 }
