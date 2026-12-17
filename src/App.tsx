@@ -5,12 +5,12 @@ import { DynamicGlassIsland } from './components/DynamicGlassIsland';
 import { HologramCanvas } from './components/HologramCanvas';
 import { SectionWrapper } from './components/SectionWrapper';
 import { LinkedInFeed } from './components/LinkedInFeed';
-import { Systems } from './components/HardwareWidgets';
+import { Projects } from './components/Projects';
 import { Certificates } from './components/Certificates';
 import { TerminalConsole } from './components/TerminalConsole';
 import { Footer } from './components/Footer';
 
-const SECTION_IDS = ['home', 'timeline', 'systems', 'certs', 'contact'];
+const SECTION_IDS = ['home', 'timeline', 'projects', 'certs', 'contact'];
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('home');
@@ -174,8 +174,8 @@ export default function App() {
           <LinkedInFeed openModal={openModal} />
         </SectionWrapper>
 
-        <SectionWrapper id="systems" key="systems">
-          <Systems />
+        <SectionWrapper id="projects" key="projects">
+          <Projects />
         </SectionWrapper>
 
         <SectionWrapper id="certs" key="certs">

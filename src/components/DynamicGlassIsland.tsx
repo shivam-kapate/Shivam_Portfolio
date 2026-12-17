@@ -12,7 +12,7 @@ interface Props {
 const navItems = [
   { id: 'home', label: 'Home' },
   { id: 'timeline', label: 'LinkedIn' },
-  { id: 'systems', label: 'Systems' },
+  { id: 'projects', label: 'Projects' },
   { id: 'certs', label: 'Certificates' },
   { id: 'contact', label: 'Contact' }
 ];

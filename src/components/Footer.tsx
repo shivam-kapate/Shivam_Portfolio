@@ -35,7 +35,7 @@ const NAV_LINKS: NavLinkItem[] = [
   { id: 'home', label: 'Home' },
   { id: 'timeline', label: 'LinkedIn' },
   { id: 'github', label: 'GitHub', href: 'https://github.com/shivam-kapate' },
-  { id: 'systems', label: 'Systems' },
+  { id: 'projects', label: 'Projects' },
   { id: 'certs', label: 'Certificates' },
 ];
 
